@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Diario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        img {
+            width: 200px;
+            height: auto;
+            margin-top: 20px;
+        }
+        #mensaje {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tu Tarot Diario</h1>
+    <p>Haz clic en el botón para tirar una carta y saber qué pasará hoy:</p>
+    <button onclick="tirarCarta()">Tirar Carta</button>
+
+    <div id="resultado">
+        <img id="carta" src="" alt="" style="display:none;">
+        <div id="mensaje"></div>
+    </div>
+
+    <script>
+        const cartas = [
+            {nombre: "El Sol", imagen: "https://upload.wikimedia.org/wikipedia/commons/9/9f/RWS_Tarot_19_Sun.jpg", mensaje: "Hoy tendrás un día lleno de energía y alegría."},
+            {nombre: "La Luna", imagen: "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg", mensaje: "Hoy confía en tu intuición y cuida tus emociones."},
+            {nombre: "El Loco", imagen: "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_00_Fool.jpg", mensaje: "Hoy es un buen día para iniciar algo nuevo sin miedo."},
+            {nombre: "La Estrella", imagen: "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg", mensaje: "Hoy tendrás esperanza y claridad en tus decisiones."}
+        ];
+
+        function tirarCarta() {
+            const indice = Math.floor(Math.random() * cartas.length);
+            const cartaElegida = cartas[indice];
+
+            const imgCarta = document.getElementById("carta");
+            const mensaje = document.getElementById("mensaje");
+
+            imgCarta.src = cartaElegida.imagen;
+            imgCarta.style.display = "block";
+            mensaje.textContent = cartaElegida.mensaje;
+        }
+    </script>
+</body>
+</html>
